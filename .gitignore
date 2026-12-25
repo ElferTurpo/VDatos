@@ -1,0 +1,9 @@
+# Archivo de Power BI: no se publica
+*.pbix
+*.pbit
+*.pbip
+
+# Python
+.venv/
+__pycache__/
+*.pyc

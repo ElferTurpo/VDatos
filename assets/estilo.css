@@ -1,0 +1,101 @@
+:root {
+  --azul: #168BFA; --marino: #172B9B; --tinta: #243247; --tinta2: #52647A; --borde: #DCE5EF;
+  --Dash-Fill-Interactive-Strong: #168BFA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #F3F6FA linear-gradient(180deg, #E0EAFA 0, #F3F6FA 320px) no-repeat; color: var(--tinta); font-family: "Segoe UI", sans-serif; }
+.pagina { padding: 14px; }
+
+/* ---- Cabecera ---- */
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; margin-bottom: 14px;
+  color: #fff; border-radius: 14px; background: linear-gradient(100deg, #172B9B, #1257C4 60%, #0F6FD0); box-shadow: 0 6px 18px rgba(23,43,155,.28); }
+.cabecera h1 { font-size: 22px; font-weight: 600; margin: 0; }
+.subtitulo { font-size: 13px; opacity: .9; }
+.estado { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.etiqueta { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); border-radius: 20px; padding: 4px 12px;
+  font-size: 13px; animation: aparecer .3s ease; }
+#limpiar { background: #fff; color: var(--marino); border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 600;
+  cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+#limpiar:hover { background: #FFE9C7; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+#limpiar:active { transform: scale(.96); }
+
+/* ---- Filtros: un color por filtro ---- */
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.filtro { --c: #172B9B; --suave: #E9ECFA; background: #fff; border: 1px solid var(--borde); border-radius: 12px; position: relative; top: 0;
+  transition: top .18s, box-shadow .18s, border-color .18s; }
+.f-prov { --c: #0F7484; --suave: #E2F4F7; }
+.f-dom { --c: #7550B8; --suave: #F0EAFA; }
+.f-est { --c: #1F7A5A; --suave: #E3F4EC; }
+/* Se eleva con "top" y no con "transform", que descolocaría la lista desplegable */
+.filtro:hover, .filtro:focus-within { top: -3px; border-color: var(--c); box-shadow: 0 8px 18px rgba(36,50,71,.16); }
+.titulo-filtro { background: var(--c); color: #fff; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .8px; padding: 6px; border-radius: 11px 11px 0 0; }
+.filtro .dash-dropdown-wrapper, .filtro .dash-dropdown { width: 100%; }
+.filtro .dash-dropdown { border: 0; border-radius: 0 0 11px 11px; background: #fff; cursor: pointer; min-height: 40px; transition: background .15s; }
+.filtro .dash-dropdown:hover { background: var(--suave); }
+.filtro .dash-dropdown:has(.dash-dropdown-clear) { background: var(--suave); font-weight: 600; }
+.filtro { --Dash-Fill-Interactive-Strong: var(--c); }
+
+/* ---- Lista desplegable: casilla al costado del texto ---- */
+.dash-dropdown-content { border: 2px solid var(--c, var(--azul)) !important; border-radius: 12px !important; box-shadow: 0 14px 34px rgba(36,50,71,.28) !important;
+  animation: aparecer .18s ease; }
+.dash-dropdown-content .dash-dropdown-option { display: flex; flex-direction: row; align-items: center; gap: 6px; padding: 8px 12px;
+  font-size: 14px; border-left: 4px solid transparent; transition: background .12s, border-color .12s, padding .12s; }
+.dash-dropdown-content .dash-dropdown-option:not(:has(input[disabled])):hover { background: var(--suave, #E8F3FF); border-left-color: var(--c, var(--azul)); padding-left: 18px; }
+.dash-dropdown-content .dash-dropdown-option[aria-selected="true"] { background: var(--c, var(--azul)); color: #fff !important; font-weight: 600; }
+.dash-dropdown-content .dash-dropdown-option[aria-selected="true"]:hover { background: var(--c, var(--azul)) !important; filter: brightness(1.12); }
+.dash-dropdown-content .dash-dropdown-option:has(input[disabled]) { color: #6B7785; background: #F4F5F7; font-style: italic; cursor: not-allowed; }
+.dash-dropdown-content input[type="checkbox"] { width: 17px; height: 17px; cursor: inherit; accent-color: var(--marino); }
+.dash-dropdown-action-button { color: var(--c, var(--azul)) !important; font-weight: 600; cursor: pointer; }
+.dash-dropdown-action-button:hover { text-decoration: underline; }
+
+.aviso { background: #FFF6E5; border: 1px solid #F2A541; border-left-width: 6px; border-radius: 10px; padding: 9px 14px; margin-bottom: 14px;
+  font-size: 14px; animation: aparecer .3s ease; }
+
+/* ---- Tarjetas y paneles ---- */
+.cuerpo { display: grid; gap: 14px; grid-template-columns: 1fr 1fr 1.8fr; grid-template-rows: 112px 390px 370px;
+  grid-template-areas: "tarjetas tarjetas mapa" "paredes nivel mapa" "brecha disp edad"; }
+.tarjetas { grid-area: tarjetas; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tarjeta, .panel { background: #fff; border: 1px solid var(--borde); border-radius: 12px; min-width: 0; animation: aparecer .4s ease;
+  transition: transform .18s, box-shadow .18s, border-color .18s; }
+.tarjeta { --c: #172B9B; --suave: #E9ECFA; border-top: 4px solid var(--c); padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+.t-k-pobreza { --c: #C23B46; --suave: #FCE9EA; }
+.t-k-analf { --c: #7550B8; --suave: #F0EAFA; }
+.t-k-agua { --c: #0F7484; --suave: #E2F4F7; }
+.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(36,50,71,.18); }
+.dato { flex: 1; min-width: 0; text-align: center; }
+.valor { font-size: clamp(18px, 1.35vw, 26px); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.nombre { font-size: 12.5px; color: var(--tinta2); }
+.barra { height: 5px; margin-top: 6px; border-radius: 4px; background: var(--suave); overflow: hidden; }
+.relleno { height: 100%; width: 0; border-radius: 4px; background: var(--c); transition: width .7s ease-out; }
+.panel { position: relative; overflow: hidden; }
+.panel:hover { border-color: var(--azul); box-shadow: 0 10px 24px rgba(22,139,250,.18); }
+.panel .dash-graph { height: 100%; width: 100%; }
+.panel:not(.mapa) .nsewdrag { cursor: pointer !important; }
+.panel .point path, .panel path.point { transition: filter .15s; }
+.encima path, path.encima { filter: brightness(1.25) drop-shadow(0 0 4px rgba(23,43,155,.7)); }
+.mapa { grid-area: mapa; border: 2px solid var(--azul); border-radius: 15px; box-shadow: 0 2px 10px rgba(22,139,250,.25); }
+.paredes { grid-area: paredes; } .nivel-edu { grid-area: nivel; } .brecha { grid-area: brecha; }
+.disp { grid-area: disp; } .edad { grid-area: edad; }
+
+/* ---- Botones Departamento / Provincia del mapa ---- */
+.nivel { position: absolute; z-index: 5; left: 16px; top: 52px; display: flex; background: #fff; border-radius: 10px; padding: 4px; gap: 4px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.nivel label { margin: 0 !important; padding: 5px 12px !important; border-radius: 7px; cursor: pointer; align-items: center !important; transition: background .15s; }
+.nivel label:hover { background: #E8F3FF; }
+.nivel label:has(input:checked) { background: var(--marino); color: #fff !important; }
+.nivel input { accent-color: var(--azul); }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1200px) {
+  .cuerpo { grid-template-columns: 1fr 1fr; grid-template-rows: auto 480px 380px 370px 370px;
+    grid-template-areas: "tarjetas tarjetas" "mapa mapa" "paredes nivel" "brecha disp" "edad edad"; }
+  .estado { justify-content: flex-start; } }
+@media (max-width: 700px) {
+  .cuerpo { grid-template-columns: 1fr; grid-template-rows: auto 420px repeat(5, 370px);
+    grid-template-areas: "tarjetas" "mapa" "paredes" "nivel" "brecha" "disp" "edad"; }
+  .tarjetas { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* La lista se dibuja fuera de su filtro: aquí toma el color del filtro que está abierto */
+body:has(.f-dep [aria-expanded="true"]) .dash-dropdown-content { --c: #172B9B; --suave: #E9ECFA; }
+body:has(.f-prov [aria-expanded="true"]) .dash-dropdown-content { --c: #0F7484; --suave: #E2F4F7; }
+body:has(.f-dom [aria-expanded="true"]) .dash-dropdown-content { --c: #7550B8; --suave: #F0EAFA; }
+body:has(.f-est [aria-expanded="true"]) .dash-dropdown-content { --c: #1F7A5A; --suave: #E3F4EC; }
