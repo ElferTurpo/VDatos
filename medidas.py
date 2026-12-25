@@ -1,4 +1,4 @@
-"""Modelo de datos: relaciones, filtros y medidas DAX traducidas a pandas."""
+"""Modelo de datos: relaciones entre tablas, filtros e indicadores."""
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +57,7 @@ FILTROS_PERSONA = ["Dominio Texto", "Estrato Texto", "Nivel Educativo Texto", "R
 
 
 def filtrar(filtros):
-    """Aplica {columna: [valores]} y lo propaga entre tablas como las relaciones de Power BI."""
+    """Aplica {columna: [valores]} y lo propaga entre las tablas relacionadas."""
     filtros = {c: v for c, v in filtros.items() if v}
     mh = np.ones(len(HOGARES), bool)
     mp = np.ones(len(PERSONAS), bool)
@@ -77,11 +77,11 @@ def filtrar(filtros):
 
 
 def dividir(a, b):
-    """DIVIDE(a, b, 0) de DAX."""
+    """División que devuelve 0 si el divisor es 0."""
     return a / b if b else 0.0
 
 
-# ---------- Medidas DAX ----------
+# ---------- Indicadores ----------
 def poblacion_total(p):
     return p["Factor Personas"].sum()
 

@@ -1,4 +1,4 @@
-"""Tablero de Pobreza e Indicadores - ENAHO 2025 (versión Python del informe VDatos.pbix).
+"""Tablero de Pobreza e Indicadores - ENAHO 2025 (página web interactiva).
 
 Ejecutar:  python app.py      y abrir  http://127.0.0.1:8050
 """
@@ -13,12 +13,12 @@ from dash import ClientsideFunction, Dash, Input, Output, State, ctx, dcc, html,
 
 import medidas as m
 
-# ---------- Colores del tema "Azul Ejecutivo" del .pbix ----------
+# ---------- Colores de la página ----------
 AZUL, AZUL_OSCURO = "#168BFA", "#172B9B"
 TINTA, TINTA_2, REJILLA = "#243247", "#52647A", "#E8EEF5"
 ESCALA_MAPA = [[0, "#414fb1"], [1, "#e669b9"]]
 
-DEPARTAMENTO_INICIAL = ["ANCASH"]  # el filtro con el que se guardó el .pbix; usa [] para todo el Perú
+DEPARTAMENTO_INICIAL = ["ANCASH"]  # filtro al abrir la página; usa [] para todo el Perú
 
 MAPAS = Path(__file__).parent / "mapas"
 GEO = {"dep": json.loads((MAPAS / "departamentos.geojson").read_text("utf-8")),
@@ -92,7 +92,7 @@ def fig_nivel(p, elegida):
     f.update_layout(base(titulo, barmode="stack", margin=dict(l=10, r=16, t=86, b=10)))
     f.update_legends(traceorder="normal")
     f.update_xaxes(gridcolor=REJILLA, nticks=5)
-    f.update_yaxes(automargin=True, ticksuffix="  ")  # "7. Postgrado" arriba, como en Power BI
+    f.update_yaxes(automargin=True, ticksuffix="  ")  # "7. Postgrado" arriba
     return f
 
 
@@ -191,7 +191,7 @@ def fig_mapa(t, nivel, elegida, provincias=()):
     o, e = min(c[0] for c in cajas), max(c[1] for c in cajas)
     s, n = min(c[2] for c in cajas), max(c[3] for c in cajas)
     mx, my = (e - o) * .06, (n - s) * .06
-    # Fondo satelital como el estilo "aerial" de Power BI (necesita internet; sin él se ve solo el mapa).
+    # Fondo satelital (necesita internet; sin él se ve solo el mapa).
     satelite = dict(sourcetype="raster", below="traces", sourceattribution="Imágenes © Esri", source=[
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"])
     # Zoom que encuadra la zona visible en un panel de aprox. 800 x 480 px

@@ -1,4 +1,4 @@
-"""Limpieza de datos: hace lo mismo que Power Query y las columnas DAX del .pbix.
+"""Limpieza de datos: selecciona columnas, corrige tipos, traduce códigos y crea las claves.
 
 Lee los CSV originales de la ENAHO 2025 y guarda tablas limpias en datos/*.parquet.
 Solo hay que ejecutarlo otra vez si cambian los CSV:   python limpieza.py
@@ -60,9 +60,9 @@ def tabla_200():  # Miembros del hogar
               {**textos, **enteros, "FACPOB07": "Factor Personas"}, list(enteros.values()), ["Factor Personas"])
     df["ID_Hogar"] = df["CONGLOME"] + df["VIVIENDA"] + df["HOGAR"]
     df["ID_Persona"] = df["ID_Hogar"] + df["CODPERSO"]
-    # Igual que en DAX: IF(Sexo = 1, "Hombre", "Mujer"); un vacío cae en "Mujer".
+    # 1 = Hombre; cualquier otro valor, incluido el vacío, cae en "Mujer".
     df["Sexo Texto"] = df["Sexo"].eq(1).fillna(False).map({True: "Hombre", False: "Mujer"})
-    # Igual que en DAX: una edad vacía cuenta como 0 y cae en el primer rango.
+    # Una edad vacía cuenta como 0 y cae en el primer rango.
     df["Rango de Edad"] = pd.cut(
         df["Edad"].fillna(0).astype(int), [-1, 25, 35, 45, 55, 65, 200],
         labels=["1. 18-25 años", "2. 26-35 años", "3. 36-45 años", "4. 46-55 años", "5. 56-65 años",
